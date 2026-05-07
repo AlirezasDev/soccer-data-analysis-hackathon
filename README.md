@@ -6,10 +6,11 @@ A comprehensive data analysis project for the Soccer Data Analysis Hackathon, fo
 
 ```
 soccer-data-analysis-hackathon/
-└── q1_soccer_shots/            # Soccer shots data analysis
+├── q1_soccer_shots/            # Soccer shots data analysis
+└── q2_soccer_goal_probability/ # Goal probability prediction model
 ```
 
-## Question overview
+## Questions overview
 
 ### Q1: Soccer Shots Analysis
 
@@ -23,6 +24,22 @@ soccer-data-analysis-hackathon/
 **Key concepts**: Data aggregation, conversion rates, Euclidean distance
 
 **Tech stack**: Pandas, NumPy
+
+---
+
+### Q2: Soccer Goal Probability Model
+
+**Problem**: Build a model to predict the probability of a shot resulting in a goal.
+
+**Solution**:
+- Preprocess shot data: encode categoricals, select features
+- Train Random Forest classifier on training data
+- Predict goal probabilities for test data
+- Output: CSV with prediction probabilities
+
+**Key concepts**: Machine learning, classification, probability prediction
+
+**Tech stack**: Pandas, NumPy, scikit-learn
 
 ## Getting started
 
