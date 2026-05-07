@@ -7,7 +7,9 @@ A comprehensive data analysis project for the Soccer Data Analysis Hackathon, fo
 ```
 soccer-data-analysis-hackathon/
 ├── q1_soccer_shots/            # Soccer shots data analysis
-└── q2_soccer_goal_probability/ # Goal probability prediction model
+├── q2_soccer_goal_probability/ # Goal probability prediction model
+├── q3_player_scout_report/     # Player analysis and scout report
+└── q4_match_analysis/          # Match analysis with xG comparison
 ```
 
 ## Questions overview
@@ -40,6 +42,39 @@ soccer-data-analysis-hackathon/
 **Key concepts**: Machine learning, classification, probability prediction
 
 **Tech stack**: Pandas, NumPy, scikit-learn
+
+---
+
+### Q3: Player Scout Report - Top Performers Analysis
+
+**Problem**: Identify the top 5 shot-takers using the Q2 model and create a professional scout report.
+
+**Solution**:
+- Calculate Expected Goals (xG) using the Q2 model
+- Compute advanced metrics: conversion rate, overperformance, efficiency score
+- Identify top 5 players based on combined metrics
+- Generate professional PDF report with comprehensive visualizations
+
+**Key concepts**: Expected Goals (xG), player valuation, advanced analytics, data visualization
+
+**Tech stack**: Pandas, NumPy, scikit-learn, Matplotlib, Seaborn, ReportLab
+
+---
+
+### Q4: Match Analysis - Bench (نیمکت)
+
+**Problem**: Analyze a real soccer match using event and tracking data to determine which team deserved to win.
+
+**Solution**:
+- Parse Metrica Sports sample match data (event and tracking data)
+- Extract all shots from the match
+- Apply Q2 goal probability model to calculate xG for each shot
+- Compare expected goals between teams
+- Generate professional PDF analysis report with match verdict
+
+**Key concepts**: Event data analysis, tracking data, xG comparison, match analytics
+
+**Tech stack**: Pandas, NumPy, scikit-learn, Matplotlib, Seaborn, ReportLab
 
 ## Getting started
 
