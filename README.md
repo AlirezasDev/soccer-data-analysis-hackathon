@@ -1,88 +1,60 @@
 # Soccer Data Analysis Hackathon
 
-A comprehensive data analysis project for the Soccer Data Analysis Hackathon, focusing on professional soccer shot data analysis.
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![ML](https://img.shields.io/badge/ML-scikit--learn%20%7C%20Pandas-orange.svg)]()
 
-## Project structure
+Four end-to-end football analytics and machine learning solutions developed for the Soccer Data Analysis Hackathon, spanning exploratory shot analytics, Random Forest goal-probability (xG) modeling, automated PDF scouting reports, and Metrica Sports match-level evaluation.
 
+## Problem & Dataset
+
+- **Q1 (`q1_soccer_shots`):** Shot volume, conversion rates, and Euclidean distance analysis from structured shot CSV data.
+- **Q2 (`q2_soccer_goal_probability`):** Binary classification predicting goal probability (expected goals / xG) from spatial and contextual shot features.
+- **Q3 (`q3_player_scout_report`):** Multi-metric player profiling and automated PDF scouting report generation for top-5 players.
+- **Q4 (`q4_match_analysis`):** Event-level match analysis and xG performance comparison producing visual charts and a match report.
+
+## Methodology & Pipeline
+
+| Module | Method & Implementation | Primary Output |
+|---|---|---|
+| `q1_soccer_shots/submit.py` | Pandas aggregation, conversion rates, Euclidean distance calculations | Structured answers file |
+| `q2_soccer_goal_probability/submit.py` | Feature engineering + `scikit-learn` classification model for goal probability | Predicted goal probabilities |
+| `q3_player_scout_report/submit.py` | Player clustering/ranking, Matplotlib/Seaborn charts embedded via ReportLab | `scout_report.pdf` |
+| `q4_match_analysis/submit.py` | Event-stream xG modeling, momentum plots, and automated match report | `match_analysis.png`, `match_report.pdf` |
+
+## Evaluation & Results
+
+Generated visual and PDF deliverables are checked into the repository:
+- Player Scouting Report: `q3_player_scout_report/scout_report.pdf`
+- Match Analysis Chart & Report: `q4_match_analysis/match_analysis.png`, `q4_match_analysis/match_report.pdf`
+
+<!-- TODO: Add validation ROC-AUC / Brier score table for the Q2 goal probability model -->
+
+## Tech Stack & Reproducibility
+
+Each problem directory contains an isolated `requirements.txt` and `submit.py` entry point (`pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `reportlab`).
+
+```bash
+git clone https://github.com/AlirezasDev/soccer-data-analysis-hackathon.git
+cd soccer-data-analysis-hackathon
+
+# Example: run any question independently
+cd q2_soccer_goal_probability
+pip install -r requirements.txt
+python submit.py
 ```
+
+## Project Structure
+
+```text
 soccer-data-analysis-hackathon/
-├── q1_soccer_shots/            # Soccer shots data analysis
-├── q2_soccer_goal_probability/ # Goal probability prediction model
-├── q3_player_scout_report/     # Player analysis and scout report
-└── q4_match_analysis/          # Match analysis with xG comparison
+├── q1_soccer_shots/               # Shot statistics & spatial distance metrics
+├── q2_soccer_goal_probability/    # Goal probability (xG) ML model
+├── q3_player_scout_report/        # Automated top-5 player PDF scout report
+├── q4_match_analysis/             # Event-data xG match analysis & charts
+└── README.md
 ```
 
-## Questions overview
+## License & Contact
 
-### Q1: Soccer Shots Analysis
-
-**Problem**: Analyze soccer shot data to answer key questions about players and shots.
-
-**Solution**:
-- Load and process shot data from CSV
-- Calculate player statistics and shot metrics
-- Output: Text file with answers to 4 questions
-
-**Key concepts**: Data aggregation, conversion rates, Euclidean distance
-
-**Tech stack**: Pandas, NumPy
-
----
-
-### Q2: Soccer Goal Probability Model
-
-**Problem**: Build a model to predict the probability of a shot resulting in a goal.
-
-**Solution**:
-- Preprocess shot data: encode categoricals, select features
-- Train Random Forest classifier on training data
-- Predict goal probabilities for test data
-- Output: CSV with prediction probabilities
-
-**Key concepts**: Machine learning, classification, probability prediction
-
-**Tech stack**: Pandas, NumPy, scikit-learn
-
----
-
-### Q3: Player Scout Report - Top Performers Analysis
-
-**Problem**: Identify the top 5 shot-takers using the Q2 model and create a professional scout report.
-
-**Solution**:
-- Calculate Expected Goals (xG) using the Q2 model
-- Compute advanced metrics: conversion rate, overperformance, efficiency score
-- Identify top 5 players based on combined metrics
-- Generate professional PDF report with comprehensive visualizations
-
-**Key concepts**: Expected Goals (xG), player valuation, advanced analytics, data visualization
-
-**Tech stack**: Pandas, NumPy, scikit-learn, Matplotlib, Seaborn, ReportLab
-
----
-
-### Q4: Match Analysis - Bench (نیمکت)
-
-**Problem**: Analyze a real soccer match using event and tracking data to determine which team deserved to win.
-
-**Solution**:
-- Parse Metrica Sports sample match data (event and tracking data)
-- Extract all shots from the match
-- Apply Q2 goal probability model to calculate xG for each shot
-- Compare expected goals between teams
-- Generate professional PDF analysis report with match verdict
-
-**Key concepts**: Event data analysis, tracking data, xG comparison, match analytics
-
-**Tech stack**: Pandas, NumPy, scikit-learn, Matplotlib, Seaborn, ReportLab
-
-## Getting started
-
-1. Clone the repository
-2. Navigate to the question directory
-3. Install dependencies: `pip install -r requirements.txt`
-4. Run the analysis: `python submit.py`
-
-## Author
-
-Implemented by: Alireza Sepehri
+- **License:** See repository `LICENSE` file (if present); otherwise all rights reserved for educational/portfolio viewing.
+- **Author:** [Alireza Sepehri](https://github.com/AlirezasDev) · [LinkedIn](https://www.linkedin.com/in/alsep/) · [alsep.ir](https://alsep.ir)
